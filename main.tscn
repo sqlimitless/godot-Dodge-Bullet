@@ -1,12 +1,30 @@
 [gd_scene format=3 uid="uid://bblrm0arv7p8b"]
 
 [ext_resource type="PackedScene" uid="uid://cbbyo82km6ecl" path="res://player.tscn" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://dt7ua1gcqacjo" path="res://enemy.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bi5ern2htchwv" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://cjt50hcqx36rr" path="res://ui.gd" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=351592712]
+script = ExtResource("1_h2yge")
 
 [node name="Player" parent="." unique_id=1625903216 instance=ExtResource("1_0xm2m")]
-position = Vector2(353, 236)
+position = Vector2(992, 788)
 
-[node name="Enemy" parent="." unique_id=942270781 instance=ExtResource("2_h2yge")]
-position = Vector2(71, 50)
+[node name="UI" type="CanvasLayer" parent="." unique_id=1190678545]
+script = ExtResource("3_h2yge")
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1498546277]
+offset_left = 1689.0
+offset_top = 39.0
+offset_right = 1750.0
+offset_bottom = 62.0
+scale = Vector2(3.24, 2.9600012)
+text = "Score: 0"
+
+[node name="HPLabel" type="Label" parent="UI" unique_id=1854835182]
+offset_left = 946.0
+offset_top = 43.000015
+offset_right = 986.0
+offset_bottom = 66.000015
+scale = Vector2(2.7711349, 2.756386)
+text = "HP: 5"
