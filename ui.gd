@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 			show_gameover()
 
 func _input(event: InputEvent) -> void:
-	if is_gameover and event is InputEventKey and event.pressed:
+	if is_gameover and event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		get_tree().reload_current_scene()
 
 func show_gameover() -> void:
