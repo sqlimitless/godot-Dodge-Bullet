@@ -32,6 +32,8 @@ func pick_new_target() -> void:
 	)
 
 func shoot() -> void:
+	if not is_instance_valid(player):
+		return
 	var bullet = bullet_scene.instantiate()
 	bullet.position = position
 	bullet.direction = (player.position - position).normalized()

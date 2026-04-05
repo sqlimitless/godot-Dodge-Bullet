@@ -14,6 +14,6 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, 8, Color.YELLOW)
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
+	if body.name == "Player" and is_instance_valid(body):
 		body.take_damage(1)
 		queue_free()

@@ -6,6 +6,10 @@ var enemy_count = 3
 func _ready() -> void:
 	spawn_enemies()
 
+func _draw() -> void:
+	var screen_size = get_viewport_rect().size
+	draw_rect(Rect2(Vector2.ZERO, screen_size), Color(0.1, 0.1, 0.2))
+
 func spawn_enemies() -> void:
 	var screen_size = get_viewport_rect().size
 	for i in range(enemy_count):
