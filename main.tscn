@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bblrm0arv7p8b"]
 
-[ext_resource type="PackedScene" uid="uid://cbbyo82km6ecl" path="res://player.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cbbyo82km6ecl" path="res://Player/player.tscn" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bi5ern2htchwv" path="res://main.gd" id="1_h2yge"]
-[ext_resource type="Script" uid="uid://cjt50hcqx36rr" path="res://ui.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cjt50hcqx36rr" path="res://UI/ui.gd" id="3_h2yge"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 

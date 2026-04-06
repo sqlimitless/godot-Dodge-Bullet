@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 var speed = 400
 var hp = 5
-var bullet_scene = preload("res://bullet.tscn")
+var bullet_scene = preload("res://Player/bullet.tscn")
 
 func _physics_process(delta: float) -> void:
 	var input_vector = Vector2.ZERO
@@ -13,6 +13,10 @@ func _physics_process(delta: float) -> void:
 	input_vector = input_vector.normalized()
 
 	velocity = input_vector * speed
+
+	if input_vector != Vector2.ZERO:
+		var target_rotation = input_vector.angle() + deg_to_rad(90)
+		rotation = lerp_angle(rotation, target_rotation, 10 * delta)
 
 	move_and_slide()
 
@@ -32,7 +36,21 @@ func shoot() -> void:
 func take_damage(amount: int) -> void:
 	hp -= amount
 	if hp <= 0:
-		queue_free()
+		hp = 0
+		play_destroy_animation()
+
+func play_destroy_animation() -> void:
+	$HitArea/CollisionPolygon2D.set_deferred("disabled", true)
+	$CollisionPolygon2D.set_deferred("disabled", true)
+	
+	set_physics_process(false)
+
+	var sprite = $Sprite2D
+	for i in range(sprite.hframes):
+		sprite.frame = i
+		await get_tree().create_timer(0.1).timeout
+
+	queue_free()
 
 func _on_hit_area_body_entered(body: Node2D) -> void:
 	if body.name == "Enemy":

@@ -1,6 +1,6 @@
 extends Node2D
 
-var enemy_scene = preload("res://enemy.tscn")
+var enemy_scene = preload("res://Enemy/enemy.tscn")
 var enemy_count = 3
 
 func _ready() -> void:
@@ -9,7 +9,7 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var screen_size = get_viewport_rect().size
-	draw_rect(Rect2(Vector2.ZERO, screen_size), Color(0.1, 0.1, 0.2))
+	draw_rect(Rect2(Vector2.ZERO, screen_size), Color(0.0, 0.0, 0.0, 1.0))
 
 func spawn_enemies() -> void:
 	for i in range(enemy_count):

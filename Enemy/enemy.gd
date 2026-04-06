@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var speed = 600
-var bullet_scene = preload("res://enemy_bullet.tscn")
+var bullet_scene = preload("res://Enemy/enemy_bullet.tscn")
 var player = null
 var target_point = Vector2.ZERO
 
